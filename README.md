@@ -10,10 +10,16 @@ This repository is a beginner-friendly JavaScript learning workspace with small,
 - Primitive values and literals
 - Operators: arithmetic, assignment, comparison, logical, ternary, and `typeof`
 - Increment and decrement operators
+- Nullish values and the nullish coalescing operator
 - Conditional logic with `if`, `else`, and nested conditions
 - `switch` statements
 - Looping concepts: `for`, `while`, and `do...while`
 - Break statements and practical loop exercises
+- Arrays: creation, access, modification, searching, iteration, sorting, slicing, concatenation, copying, and destructuring
+- Functions: declarations, expressions, arrow functions, IIFE, parameters, return values, and real-world examples
+- Variable scope and hoisting with `var`, `let`, and `const`
+- Closures and temporal dead zone behavior
+- Strings, properties, methods, and searching
 
 ## Project Structure
 
@@ -28,6 +34,11 @@ This repository is a beginner-friendly JavaScript learning workspace with small,
 - `09_Chapter_Loops/` - `for` loop exercises
 - `10_While_Loops/` - `while` loop examples and `break` practice
 - `11_do_while_loops/` - `do...while` loop examples
+- `12_Array_JS_Chapter12/` - Array creation and transformation, searching, iteration, sorting, slicing, copying, and destructuring
+- `13_Chapter_Function_in_JS/` - Function types, templates, expressions, arrow functions, IIFE, and return values
+- `14_Chapter_Var_Let_Const/` - Variable declarations, hoisting, scope, and the temporal dead zone
+- `15_Chapter_Closure_function/` - Closure examples
+- `16_Chapter_String_in_JS/` - String properties, methods, and search operations
 
 ## Getting Started
 
@@ -45,6 +56,11 @@ Other examples:
 node 05_Js_Operators/Arithmatic_operator.js
 node 09_Chapter_Loops/For_Loops/63_Loops.js
 node 11_do_while_loops/77_dowhile.js
+node 12_Array_JS_Chapter12/106_Array_Destructing.js
+node 13_Chapter_Function_in_JS/119_fun_arrow.js
+node 14_Chapter_Var_Let_Const/128_var_let_const.js
+node 15_Chapter_Closure_function/137_closure.js
+node 16_Chapter_String_in_JS/138_String.js
 ```
 
 ## Example
