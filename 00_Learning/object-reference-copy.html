@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Object References</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      line-height: 1.6;
+    }
+
+    main {
+      padding: clamp(20px, 5vw, 40px);
+      border: 1px solid #dce4f0;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgb(23 32 51 / 8%);
+    }
+
+    h1, h2 {
+      line-height: 1.25;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #173b74;
+    }
+
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 18px;
+      border-radius: 12px;
+      color: #e8efff;
+      background: #18243a;
+    }
+
+    .result {
+      padding: 14px 18px;
+      border-left: 4px solid #2e9b65;
+      border-radius: 8px;
+      background: #effaf4;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>JavaScript object references</h1>
+    <p>
+      Imagine an object is a box, and a variable is a label pointing to it.
+      Assigning one object variable to another copies the label, not the box.
+    </p>
+
+    <pre><code>let a = { status: "pass" };
+let b = a; // both variables point to the same object
+
+b.status = "fail";
+
+console.log(a.status); // "fail"
+console.log(b.status); // "fail"
+console.log(a === b);  // true</code></pre>
+
+    <p>
+      Changing <code>b.status</code> changes the shared object, so reading
+      <code>a.status</code> also gives <code>"fail"</code>. The equality check
+      is <code>true</code> because both variables refer to that exact object.
+    </p>
+
+    <div class="result">
+      <strong>ELI5:</strong> <code>a</code> and <code>b</code> are two labels
+      on the same box. Changing what's inside the box is visible through either
+      label.
+    </div>
+
+    <h2>Making a separate shallow copy</h2>
+    <pre><code>let a = { status: "pass" };
+let b = { ...a };
+
+b.status = "fail";
+
+console.log(a.status); // "pass"
+console.log(b.status); // "fail"
+console.log(a === b);  // false</code></pre>
+    <p>
+      The spread syntax creates a new outer object. This works independently
+      for the simple <code>status</code> property; nested objects need a deep
+      copy if they must be independent too.
+    </p>
+  </main>
+</body>
+</html>

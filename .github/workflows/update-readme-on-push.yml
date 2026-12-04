@@ -1,0 +1,35 @@
+name: Update README on push
+
+on:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update-readme:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Add push summary to README
+        env:
+          COMMIT_TITLE: ${{ github.event.head_commit.message }}
+        run: |
+          title=$(printf '%s\n' "$COMMIT_TITLE" | head -n 1)
+          printf '%s\n' "- $(date -u +%F) — \`${GITHUB_SHA:0:7}\` — $title" >> README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "docs: update README push changelog"
+          git push origin "HEAD:${GITHUB_REF}"

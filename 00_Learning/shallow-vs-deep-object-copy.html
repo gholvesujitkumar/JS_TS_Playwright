@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shallow vs. Deep Object Copy in JavaScript</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      line-height: 1.6;
+    }
+
+    main {
+      padding: clamp(20px, 5vw, 40px);
+      border: 1px solid #dce4f0;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgb(23 32 51 / 8%);
+    }
+
+    h1, h2 {
+      line-height: 1.25;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #173b74;
+    }
+
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 18px;
+      border-radius: 12px;
+      color: #e8efff;
+      background: #18243a;
+    }
+
+    .diagram {
+      display: grid;
+      grid-template-columns: minmax(100px, 1fr) 70px minmax(170px, 1.5fr);
+      gap: 14px;
+      align-items: center;
+      margin: 28px 0;
+    }
+
+    .variables {
+      display: grid;
+      gap: 12px;
+    }
+
+    .variable, .object {
+      padding: 14px;
+      border: 2px solid #8bb5f5;
+      border-radius: 12px;
+      text-align: center;
+      background: #eef5ff;
+    }
+
+    .variable strong, .object strong {
+      display: block;
+    }
+
+    .arrows {
+      display: grid;
+      gap: 26px;
+      color: #2865bd;
+      font-size: 30px;
+      text-align: center;
+    }
+
+    .object {
+      border-color: #e7ae4d;
+      background: #fff8e9;
+    }
+
+    .object code {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .result {
+      padding: 14px 18px;
+      border-left: 4px solid #2e9b65;
+      border-radius: 8px;
+      background: #effaf4;
+    }
+
+    .note {
+      color: #46546b;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 16px 10px;
+      }
+
+      .diagram {
+        grid-template-columns: minmax(74px, 1fr) 42px minmax(135px, 1.3fr);
+        gap: 6px;
+      }
+
+      .variable, .object {
+        padding: 10px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>JavaScript objects: references, shallow copy, and deep copy</h1>
+    <p>
+      Think of an object as a box stored somewhere in memory. A variable holding
+      an object holds a reference (a way to find the box), not a second copy of
+      the box.
+    </p>
+
+    <pre><code>let a = { status: "pass" };
+let b = a;                 // b gets the same reference as a
+
+b.status = "fail";         // changes the one shared object
+
+console.log(a.status);     // "fail"
+console.log(b.status);     // "fail"
+console.log(a === b);      // true</code></pre>
+
+    <h2>Memory picture after <code>let b = a</code></h2>
+    <div class="diagram" role="img" aria-label="Variables a and b both point to the same object, whose status is fail">
+      <div class="variables">
+        <div class="variable"><strong>a</strong>reference</div>
+        <div class="variable"><strong>b</strong>same reference</div>
+      </div>
+      <div class="arrows" aria-hidden="true">
+        <span>⟶</span>
+        <span>⟶</span>
+      </div>
+      <div class="object">
+        <strong>One shared object</strong>
+        <code>status: "fail"</code>
+      </div>
+    </div>
+
+    <p>
+      <code>b.status = "fail"</code> follows <code>b</code>'s reference to the
+      object and updates its <code>status</code>. Since <code>a</code> points
+      to that same object, reading <code>a.status</code> also gives
+      <code>"fail"</code>.
+    </p>
+
+    <div class="result">
+      <strong>Why is <code>a === b</code> true?</strong><br>
+      For objects, <code>===</code> checks whether both variables refer to the
+      same object. Here they do.
+    </div>
+
+    <h2>Changing an object inside a function</h2>
+    <pre><code>let person = { name: "Sam" };
+
+function changeName(personLabel) {
+  personLabel.name = "Alex";
+}
+
+changeName(person);
+console.log(person.name); // "Alex"</code></pre>
+    <p>
+      The function receives a copy of the reference (think: a copied address
+      pointing to the same box). It can use that address to change the shared
+      object.
+    </p>
+    <pre><code>function replacePerson(personLabel) {
+  personLabel = { name: "Taylor" };
+}
+
+replacePerson(person);
+console.log(person.name); // still "Alex"</code></pre>
+    <p class="note">
+      JavaScript passes the reference by value; it is not technically
+      <em>call by reference</em>. Reassigning the function's local parameter
+      does not replace the caller's variable.
+    </p>
+
+    <h2>Shallow copy with spread syntax</h2>
+    <pre><code>let a = { status: "pass" };
+let b = { ...a }; // creates a new, shallow copy
+
+b.status = "fail";
+console.log(a.status);     // "pass"
+console.log(b.status);     // "fail"
+console.log(a === b);      // false</code></pre>
+    <p class="note">
+      This works independently for <code>status</code> because it is a
+      top-level string. Spread only copies one level; nested objects are still
+      shared:
+    </p>
+    <pre><code>let original = {
+  name: "Mia",
+  address: { city: "Paris" }
+};
+let shallowCopy = { ...original };
+
+shallowCopy.name = "Ava";
+shallowCopy.address.city = "Rome";
+
+console.log(original.name);              // "Mia"
+console.log(shallowCopy.name);           // "Ava"
+console.log(original.address.city);      // "Rome" (nested object is shared)
+console.log(original === shallowCopy);   // false
+console.log(original.address === shallowCopy.address); // true</code></pre>
+
+    <h2>Deep copy with <code>structuredClone</code></h2>
+    <pre><code>let original = {
+  name: "Noah",
+  address: { city: "Tokyo" }
+};
+let deepCopy = structuredClone(original);
+
+deepCopy.address.city = "Osaka";
+
+console.log(original.address.city); // "Tokyo" (unchanged)
+console.log(deepCopy.address.city); // "Osaka"
+console.log(original === deepCopy); // false
+console.log(original.address === deepCopy.address); // false</code></pre>
+    <p class="result">
+      <strong>ELI5 summary:</strong>
+      A reference is like an address to a box. A shallow copy makes a new
+      outer box but may keep the same boxes inside it. A deep copy makes new
+      boxes for the nested objects too.
+    </p>
+    <p class="note">
+      <code>structuredClone</code> works with many built-in data types, but not
+      every JavaScript value (for example, functions cannot be cloned).
+    </p>
+  </main>
+</body>
+</html>

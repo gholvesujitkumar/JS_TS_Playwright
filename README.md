@@ -20,9 +20,11 @@ This repository is a beginner-friendly JavaScript learning workspace with small,
 - Variable scope and hoisting with `var`, `let`, and `const`
 - Closures and temporal dead zone behavior
 - Strings, properties, methods, and searching
+- Objects, object references, shallow copies, and deep copies with `structuredClone`
 
 ## Project Structure
 
+- `00_Learning/` - HTML guides for object references and shallow/deep copying
 - `01_Chapter_JS_Basic/` - Basic JavaScript syntax and first programs
 - `02_ JS Engine_Basic/` - Introduction to JavaScript engine behavior
 - `03_Chapter_JS_Keywords_Identifier_Literal/` - Keywords, identifiers, literals, and comments
@@ -39,6 +41,12 @@ This repository is a beginner-friendly JavaScript learning workspace with small,
 - `14_Chapter_Var_Let_Const/` - Variable declarations, hoisting, scope, and the temporal dead zone
 - `15_Chapter_Closure_function/` - Closure examples
 - `16_Chapter_String_in_JS/` - String properties, methods, and search operations
+- `17_Objects_in_JS/` - Object properties, methods, references, and copying examples
+
+## HTML Learning Guides
+
+- [Object references](00_Learning/object-reference-copy.html) - Understand how two variables can refer to the same object
+- [Shallow vs. deep object copy](00_Learning/shallow-vs-deep-object-copy.html) - Compare spread syntax with `structuredClone`
 
 ## Getting Started
 
@@ -72,3 +80,9 @@ console.log("Hello World");
 ## Notes
 
 This project is intended for practice and learning. Each file is kept small and focused so you can experiment, test ideas, and understand JavaScript fundamentals one concept at a time.
+
+When adding or renaming chapters and learning guides, update the matching topics and project-structure entries in this README in the same change.
+
+## Push Changelog
+
+GitHub Actions adds a dated summary of each push below.
