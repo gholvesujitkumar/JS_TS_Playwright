@@ -4,6 +4,7 @@ let grid=[
     [70,80,90]
 ];
 
+console.log(grid);
 console.log(grid[0][0]); // 10
 grid[0][0]=100;
 console.log(grid[0][0]); // 100
