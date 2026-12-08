@@ -86,3 +86,4 @@ When adding or renaming chapters and learning guides, update the matching topics
 ## Push Changelog
 
 GitHub Actions adds a dated summary of each push below.
+- 2026-12-04 — `69cb6d9` — Initial commit
